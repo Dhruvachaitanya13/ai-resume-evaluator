@@ -93,7 +93,7 @@ ruff check . && ruff format --check .
 pytest
 ```
 
-CI runs lint and tests on Python 3.9 and 3.12, then builds the Docker image and smoke-tests `/health`.
+CI runs lint and tests on Python 3.10 and 3.13, then builds the Docker image and smoke-tests `/health`.
 
 ## Limitations
 
