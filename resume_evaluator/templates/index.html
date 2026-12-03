@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Resume Evaluator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2316130f%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22%23ff4b2b%22 stroke-width=%223.5%22 fill=%22none%22/%3E%3C/svg%3E" />
+<style>
+  :root { --ink:#16130f; --paper:#faf7f2; --line:#e4ddd2; --acc:#ff4b2b; --ok:#1f8a4c; --mute:#6f675d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 4px; }
+  .sub { color: var(--mute); margin: 0 0 28px; }
+  form { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  label { display: block; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+  .drop { display: grid; place-items: center; text-align: center; min-height: 180px; border: 2px dashed var(--line); border-radius: 8px; cursor: pointer; color: var(--mute); padding: 12px; }
+  .drop.has { border-color: var(--ink); color: var(--ink); }
+  .drop input { display: none; }
+  textarea { width: 100%; min-height: 180px; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: inherit; resize: vertical; }
+  button { grid-column: 1 / -1; justify-self: start; background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 12px 22px; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: progress; }
+  .err { grid-column: 1 / -1; color: #b3261e; margin: 0; }
+  #out { margin-top: 28px; display: none; gap: 16px; grid-template-columns: 240px 1fr; }
+  #out.show { display: grid; }
+  .score { text-align: center; }
+  .score b { display: block; font-size: 72px; line-height: 1; letter-spacing: -.04em; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 6px 0 12px; }
+  .bar i { display: block; height: 100%; background: var(--acc); }
+  .row { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute); }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin: 18px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border-radius: 999px; padding: 3px 10px; font-size: 13px; border: 1px solid var(--line); }
+  .chip.ok { border-color: var(--ok); color: var(--ok); }
+  .chip.miss { border-color: var(--acc); color: #c22d12; }
+  ul { margin: 0; padding-left: 18px; }
+  @media (max-width: 760px) { form, #out { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Resume Evaluator</h1>
+  <p class="sub">Upload a résumé and paste a job description. You get a match score, the skills you're missing and what to fix. Nothing is stored.</p>
+
+  <form id="f">
+    <div class="panel">
+      <label for="file">Résumé</label>
+      <label class="drop" id="drop">
+        <input id="file" name="resume" type="file" accept=".pdf,.docx,.txt,.md" required />
+        <span id="fname">Drop a PDF, DOCX or TXT here, or click to choose</span>
+      </label>
+    </div>
+    <div class="panel">
+      <label for="jd">Job description</label>
+      <textarea id="jd" name="job_description" required placeholder="Paste the full posting, including the 'preferred' section."></textarea>
+    </div>
+    <button id="go" type="submit">Evaluate</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section id="out" aria-live="polite">
+    <div class="panel score">
+      <span class="row" style="justify-content:center">MATCH SCORE</span>
+      <b id="score"></b>
+      <div id="parts"></div>
+      <div class="row"><span>Experience</span><span id="exp"></span></div>
+    </div>
+    <div class="panel">
+      <h3>Missing required skills</h3><div class="chips" id="missReq"></div>
+      <h3>Matched required skills</h3><div class="chips" id="okReq"></div>
+      <h3>Nice-to-haves</h3><div class="chips" id="pref"></div>
+      <h3>What to do next</h3><ul id="tips"></ul>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const file = $("file"), drop = $("drop");
+file.addEventListener("change", () => {
+  $("fname").textContent = file.files[0] ? file.files[0].name : "Drop a PDF, DOCX or TXT here, or click to choose";
+  drop.classList.toggle("has", !!file.files[0]);
+});
+["dragover", "drop"].forEach((t) => drop.addEventListener(t, (e) => {
+  e.preventDefault();
+  if (t === "drop" && e.dataTransfer.files[0]) { file.files = e.dataTransfer.files; file.dispatchEvent(new Event("change")); }
+}));
+
+function chips(el, names, cls) {
+  el.replaceChildren(...(names.length ? names : ["None"]).map((n) => {
+    const c = document.createElement("span");
+    c.className = "chip " + (names.length ? cls : "");
+    c.textContent = n;
+    return c;
+  }));
+}
+function part(label, value) {
+  const wrap = document.createElement("div");
+  const row = document.createElement("div"); row.className = "row";
+  const a = document.createElement("span"); a.textContent = label;
+  const b = document.createElement("span"); b.textContent = value == null ? "n/a" : Math.round(value * 100) + "%";
+  row.append(a, b);
+  const bar = document.createElement("div"); bar.className = "bar";
+  const fill = document.createElement("i"); fill.style.width = (value || 0) * 100 + "%";
+  bar.append(fill); wrap.append(row, bar);
+  return wrap;
+}
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("err").textContent = ""; $("go").disabled = true; $("go").textContent = "Evaluating…";
+  try {
+    const res = await fetch("/api/evaluate", { method: "POST", body: new FormData(e.target) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Something went wrong.");
+    $("score").textContent = data.score;
+    $("parts").replaceChildren(
+      part("Required skills", data.breakdown.required_coverage),
+      part("Preferred skills", data.breakdown.preferred_coverage),
+      part("Wording similarity", data.breakdown.text_similarity),
+    );
+    $("exp").textContent = data.years_experience + " yrs" + (data.years_required ? " / " + data.years_required + "+ asked" : "");
+    chips($("missReq"), data.missing_required, "miss");
+    chips($("okReq"), data.matched_required, "ok");
+    chips($("pref"), [...data.matched_preferred.map((s) => "✓ " + s), ...data.missing_preferred], "");
+    $("tips").replaceChildren(...data.suggestions.map((t) => { const li = document.createElement("li"); li.textContent = t; return li; }));
+    $("out").classList.add("show");
+  } catch (err) {
+    $("err").textContent = err.message;
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Evaluate";
+  }
+});
+</script>
+</body>
+</html>

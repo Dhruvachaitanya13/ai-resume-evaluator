@@ -1,0 +1,398 @@
+{
+  "languages": {
+    "Python": [
+      "python",
+      "python3"
+    ],
+    "SQL": [
+      "sql",
+      "t-sql",
+      "tsql",
+      "pl/sql",
+      "plsql"
+    ],
+    "Java": [
+      "java"
+    ],
+    "Scala": [
+      "scala"
+    ],
+    "JavaScript": [
+      "javascript",
+      "js",
+      "es6"
+    ],
+    "TypeScript": [
+      "typescript"
+    ],
+    "Go": [
+      "golang"
+    ],
+    "Rust": [
+      "rust"
+    ],
+    "C++": [
+      "c++",
+      "cpp"
+    ],
+    "C#": [
+      "c#",
+      "csharp"
+    ],
+    "R": [
+      "r programming",
+      "rstudio",
+      "tidyverse"
+    ],
+    "Bash": [
+      "bash",
+      "shell scripting",
+      "zsh"
+    ]
+  },
+  "data_engineering": {
+    "Apache Spark": [
+      "spark",
+      "pyspark",
+      "spark sql",
+      "apache spark"
+    ],
+    "Apache Kafka": [
+      "kafka",
+      "apache kafka"
+    ],
+    "Apache Flink": [
+      "flink",
+      "apache flink"
+    ],
+    "Apache Airflow": [
+      "airflow",
+      "apache airflow"
+    ],
+    "Prefect": [
+      "prefect"
+    ],
+    "Dagster": [
+      "dagster"
+    ],
+    "dbt": [
+      "dbt",
+      "data build tool"
+    ],
+    "ETL": [
+      "etl",
+      "elt",
+      "data pipelines",
+      "data pipeline"
+    ],
+    "Data Modeling": [
+      "data modeling",
+      "data modelling",
+      "dimensional modeling",
+      "star schema",
+      "kimball"
+    ],
+    "Data Quality": [
+      "data quality",
+      "great expectations",
+      "data validation",
+      "data contracts"
+    ],
+    "Apache Iceberg": [
+      "iceberg",
+      "apache iceberg"
+    ],
+    "Delta Lake": [
+      "delta lake"
+    ],
+    "Parquet": [
+      "parquet"
+    ],
+    "Streaming": [
+      "stream processing",
+      "real-time streaming",
+      "streaming data"
+    ],
+    "Hadoop": [
+      "hadoop",
+      "hdfs",
+      "hive"
+    ]
+  },
+  "databases": {
+    "PostgreSQL": [
+      "postgresql",
+      "postgres"
+    ],
+    "MySQL": [
+      "mysql"
+    ],
+    "SQL Server": [
+      "sql server",
+      "mssql"
+    ],
+    "MongoDB": [
+      "mongodb",
+      "mongo"
+    ],
+    "Redis": [
+      "redis"
+    ],
+    "Snowflake": [
+      "snowflake"
+    ],
+    "BigQuery": [
+      "bigquery",
+      "big query"
+    ],
+    "Redshift": [
+      "redshift"
+    ],
+    "Databricks": [
+      "databricks"
+    ],
+    "DuckDB": [
+      "duckdb"
+    ],
+    "Elasticsearch": [
+      "elasticsearch",
+      "opensearch"
+    ],
+    "Cassandra": [
+      "cassandra"
+    ]
+  },
+  "cloud": {
+    "AWS": [
+      "aws",
+      "amazon web services",
+      "amazon s3",
+      "aws s3",
+      "ec2",
+      "aws lambda",
+      "aws glue",
+      "emr",
+      "kinesis"
+    ],
+    "Azure": [
+      "azure",
+      "azure data factory",
+      "adf",
+      "synapse"
+    ],
+    "GCP": [
+      "gcp",
+      "google cloud",
+      "dataflow",
+      "pub/sub"
+    ],
+    "Docker": [
+      "docker",
+      "containerization",
+      "containerized"
+    ],
+    "Kubernetes": [
+      "kubernetes",
+      "k8s",
+      "helm"
+    ],
+    "Terraform": [
+      "terraform",
+      "infrastructure as code",
+      "iac"
+    ],
+    "CI/CD": [
+      "ci/cd",
+      "github actions",
+      "jenkins",
+      "gitlab ci",
+      "continuous integration"
+    ],
+    "Linux": [
+      "linux",
+      "unix"
+    ],
+    "Git": [
+      "git",
+      "github",
+      "gitlab"
+    ]
+  },
+  "ml_ai": {
+    "Machine Learning": [
+      "machine learning",
+      "ml"
+    ],
+    "Deep Learning": [
+      "deep learning",
+      "neural networks"
+    ],
+    "PyTorch": [
+      "pytorch",
+      "torch"
+    ],
+    "TensorFlow": [
+      "tensorflow",
+      "keras"
+    ],
+    "scikit-learn": [
+      "scikit-learn",
+      "sklearn"
+    ],
+    "XGBoost": [
+      "xgboost",
+      "lightgbm",
+      "gradient boosting"
+    ],
+    "NLP": [
+      "nlp",
+      "natural language processing"
+    ],
+    "Computer Vision": [
+      "computer vision",
+      "opencv",
+      "yolo",
+      "object detection"
+    ],
+    "LLMs": [
+      "llm",
+      "llms",
+      "large language models",
+      "gpt",
+      "claude",
+      "generative ai",
+      "genai"
+    ],
+    "RAG": [
+      "rag",
+      "retrieval augmented generation",
+      "retrieval-augmented generation"
+    ],
+    "AI Agents": [
+      "ai agents",
+      "agentic",
+      "llm agents",
+      "langgraph",
+      "multi-agent"
+    ],
+    "LLM Evaluation": [
+      "evals",
+      "llm evaluation",
+      "model evaluation"
+    ],
+    "Vector Databases": [
+      "vector database",
+      "faiss",
+      "pinecone",
+      "pgvector",
+      "weaviate",
+      "chroma"
+    ],
+    "LangChain": [
+      "langchain",
+      "llamaindex"
+    ],
+    "MLOps": [
+      "mlops",
+      "mlflow",
+      "model deployment",
+      "model monitoring",
+      "kubeflow",
+      "sagemaker"
+    ],
+    "Statistics": [
+      "statistics",
+      "statistical modeling",
+      "a/b testing",
+      "hypothesis testing"
+    ],
+    "Time Series": [
+      "time series",
+      "forecasting"
+    ]
+  },
+  "analytics": {
+    "pandas": [
+      "pandas"
+    ],
+    "NumPy": [
+      "numpy"
+    ],
+    "Power BI": [
+      "power bi",
+      "powerbi"
+    ],
+    "Tableau": [
+      "tableau"
+    ],
+    "Looker": [
+      "looker"
+    ],
+    "Excel": [
+      "microsoft excel",
+      "ms excel",
+      "excel vba",
+      "pivot tables"
+    ],
+    "Data Visualization": [
+      "data visualization",
+      "dashboards",
+      "matplotlib",
+      "plotly"
+    ]
+  },
+  "backend": {
+    "FastAPI": [
+      "fastapi"
+    ],
+    "Flask": [
+      "flask"
+    ],
+    "Django": [
+      "django"
+    ],
+    "Node.js": [
+      "node.js",
+      "nodejs",
+      "express.js"
+    ],
+    "REST APIs": [
+      "rest api",
+      "rest apis",
+      "restful",
+      "restful api"
+    ],
+    "GraphQL": [
+      "graphql"
+    ],
+    "Microservices": [
+      "microservices",
+      "microservice"
+    ],
+    "React": [
+      "react",
+      "react.js",
+      "reactjs"
+    ]
+  },
+  "practices": {
+    "Agile": [
+      "agile",
+      "scrum",
+      "kanban"
+    ],
+    "Testing": [
+      "unit testing",
+      "pytest",
+      "tdd",
+      "integration testing"
+    ],
+    "Observability": [
+      "observability",
+      "datadog",
+      "prometheus",
+      "grafana",
+      "opentelemetry"
+    ]
+  }
+}
